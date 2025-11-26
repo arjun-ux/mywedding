@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun & Naila Wedding</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #fbe9f0 0, #f7f1ea 40%, #f3ede7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 80px; /* ruang untuk nav bawah */
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.35) 0, transparent 55%),
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,0.25) 0, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.28) 0, transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .card {
+      max-width: 720px;
+      width: 100%;
+      background: #fffdf9;
+      border-radius: 26px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border: 1px solid rgba(222, 200, 175, 0.8);
+      position: relative;
+      animation: fadeUp 0.7s ease-out;
+      z-index: 1;
+    }
+
+    .corner {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(238,210,185,0.08));
+      pointer-events: none;
+      z-index: 0;
+    }
+    .corner.tl { top: -40px; left: -40px; }
+    .corner.br { bottom: -50px; right: -50px; }
+
+    .side-ornament {
+      position: absolute;
+      top: 60px;
+      bottom: 60px;
+      width: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(222,200,175,0.3), transparent 40%, rgba(222,200,175,0.3), transparent 80%);
+      opacity: 0.7;
+    }
+    .side-ornament.left { left: 18px; }
+    .side-ornament.right { right: 18px; }
+
+    .side-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d1aa8b;
+      opacity: 0.6;
+    }
+    .side-dot.top-left { top: 52px; left: 18px; }
+    .side-dot.bottom-right { bottom: 52px; right: 18px; }
+
+    .card-body {
+      padding: 24px 22px 20px;
+      position: relative;
+      z-index: 1;
+      min-height: 260px;
+    }
+
+    /* SECTION (tiap navigasi) */
+    .page-section {
+      display: none;
+      animation: fadeSection 0.3s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    .opening {
+      text-align: center;
+    }
+
+    .bismillah {
+      font-family: "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #8a6a4a;
+      margin-bottom: 4px;
+    }
+
+    .salam {
+      font-size: 14px;
+      color: #7b6047;
+      margin-bottom: 10px;
+    }
+
+    .opening-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #6b5a4a;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      margin: 20px auto 22px;
+      background: linear-gradient(90deg, transparent, #c9a180, transparent);
+      position: relative;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c9a180;
+      opacity: 0.7;
+    }
+    .divider::before { left: -4px; }
+    .divider::after { right: -4px; }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #4a3b30;
+      text-align: center;
+    }
+
+    .section-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #6b5a4a;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .info-box {
+      padding: 14px 16px;
+      background: #fbf5ee;
+      border-radius: 14px;
+      border: 1px solid #f0dcc8;
+    }
+
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b38b5d;
+      margin-bottom: 3px;
+      text-align: center;
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: #4a3b30;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .maps-wrapper {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 9px 18px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid #c39670;
+      background: #fff7ee;
+      color: #7b4f33;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-link:hover {
+      background: #f6e3d3;
+    }
+
+    .bank-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .bank-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8f5ff;
+      border: 1px solid #dfd6ff;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bank-item::before {
+      content: "❤";
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      font-size: 11px;
+      color: #e38a7a;
+      opacity: 0.7;
+    }
+
+    .bank-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #5a4a8a;
+      margin-bottom: 2px;
+    }
+
+    .bank-number {
+      font-size: 13px;
+      font-weight: 500;
+      color: #332f52;
+    }
+
+    .bank-owner {
+      font-size: 12px;
+      color: #7d799b;
+    }
+
+    .quote-box {
+      margin: 18px auto 6px;
+      padding: 12px 16px;
+      max-width: 520px;
+      border-radius: 14px;
+      background: #f7f0ff;
+      border: 1px dashed #d4c3ff;
+      font-size: 13px;
+      color: #5b4a7d;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .quote-box::before {
+      content: "❝";
+      position: absolute;
+      font-size: 24px;
+      left: 10px;
+      top: -8px;
+      color: #c0acd5;
+      opacity: 0.7;
+    }
+
+    .quote-ref {
+      font-size: 11px;
+      margin-top: 4px;
+      text-align: right;
+      color: #8473a2;
+    }
+
+    .closing {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 13px;
+      color: #7d6655;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin: 8px 0 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #a28d7a;
+    }
+
+    .footer strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: #7a6250;
+    }
+
+    /* COVER SEDERHANA */
+    .cover {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, #f4d8d8 0, #f1e1d7 40%, #e9dbce 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      z-index: 5;
+      padding: 24px;
+      transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    .cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .cover-card {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255, 253, 249, 0.95);
+      border-radius: 24px;
+      padding: 26px 20px 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+      border: 1px solid rgba(222, 200, 175, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Bulat-bulat desain nama & tanggal */
+    .circle-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .name-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffaf5, #f1d8c5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .cover-names {
+      font-family: "Times New Roman", "Cormorant Garamond", serif;
+      font-size: 20px;
+      color: #4f3827;
+      line-height: 1.3;
+    }
+
+    .circle-divider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c99b72;
+      margin: 4px 0;
+    }
+
+    .date-pill {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(201,155,114,0.6);
+      background: rgba(255,255,255,0.85);
+      font-size: 12px;
+      color: #6c4f34;
+    }
+
+    /* Countdown */
+    .countdown-wrapper {
+      margin: 12px 0 14px;
+    }
+
+    .countdown-title {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #8a7461;
+      margin-bottom: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .count-item {
+      text-align: center;
+      font-size: 11px;
+      color: #7b6047;
+    }
+
+    .count-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin: 0 auto 4px;
+      background: #fff8f1;
+      border: 1px solid rgba(201,155,114,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #5a3f2a;
+    }
+
+    /* Kolom nama tamu di cover */
+    .cover-form {
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .cover-label {
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #6b5240;
+      text-align: left;
+    }
+
+    .cover-guest {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff6ec;
+      border: 1px solid #d1aa8b;
+      font-size: 14px;
+      color: #5a4636;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .cover-button {
+      margin-top: 12px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d1aa8b, #f4c8a7);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cover-button span.icon {
+      font-size: 16px;
+    }
+
+    .music-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #8a7461;
+      text-align: center;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 420px;
+      width: calc(100% - 32px);
+      background: rgba(255, 253, 249, 0.95);
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      border: 1px solid rgba(222, 200, 175, 0.9);
+      z-index: 4;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .nav-item {
+      flex: 1;
+      padding: 8px 0 6px;
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      text-align: center;
+      cursor: pointer;
+      color: #8a7461;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-item span.icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      background: rgba(209, 170, 139, 0.12);
+      color: #5f4530;
+      font-weight: 600;
+    }
+    .copy-toast {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #4caf50;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease-out;
+        z-index: 9999;
+        }
+    .copy-toast.show {
+        opacity: 1;
+        }
+/* RSVP */
+.rsvp-form {
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .rsvp-field {
+      margin-bottom: 10px;
+    }
+
+    .rsvp-label {
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #6b5240;
+      display: block;
+    }
+
+    .rsvp-input,
+    .rsvp-select,
+    .rsvp-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1aa8b;
+      font-size: 13px;
+      outline: none;
+      resize: vertical;
+    }
+
+    .rsvp-input:focus,
+    .rsvp-select:focus,
+    .rsvp-textarea:focus {
+      box-shadow: 0 0 0 2px rgba(209,170,139,0.2);
+    }
+
+    .rsvp-textarea {
+      min-height: 60px;
+    }
+
+    .rsvp-button {
+      margin-top: 8px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d1aa8b, #f4c8a7);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rsvp-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #8a7461;
+      text-align: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSection {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .card-body {
+        padding: 20px 14px 16px;
+      }
+      .side-ornament,
+      .side-dot {
+        display: none;
+      }
+      .count-circle {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+      }
+      .name-circle {
+        width: 130px;
+        height: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Musik latar: ganti src dengan file MP3 kamu -->
+  <audio id="bg-music" src="music/pernikahan.mp3" loop></audio>
+
+  <!-- COVER SEDERHANA -->
+  <div class="cover" id="cover">
+    <div class="cover-card">
+      <div class="circle-group">
+        <div class="name-circle">
+          <!-- GANTI nama pasangan -->
+          <div class="cover-names">Arjun</div>
+          <div class="circle-divider-dot"></div>
+          <div class="cover-names">Naila</div>
+        </div>
+        <!-- Tanggal acara -->
+        <div class="date-pill">
+          Kamis, 04 Desember 2025 • 10.00 WIB
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown-wrapper">
+        <div class="countdown-title">Menuju hari bahagia</div>
+        <div class="countdown-grid">
+          <div class="count-item">
+            <div class="count-circle" id="days">0</div>
+            <div>Hari</div>
+          </div>
+          <div class="count-item">
+            <div class="count-circle" id="hours">0</div>
+            <div>Jam</div>
+          </div>
+          <div class="count-item">
+            <div class="count-circle" id="minutes">0</div>
+            <div>Menit</div>
+          </div>
+          <div class="count-item">
+            <div class="count-circle" id="seconds">0</div>
+            <div>Detik</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nama tamu pada cover -->
+      <div class="cover-form">
+        <div class="cover-guest" id="guest-name-cover">Tamu Undangan</div>
+      </div>
+
+      <button class="cover-button" id="open-btn">
+        <span>Buka Undangan</span>
+      </button>
+      <div class="music-hint">
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- KARTU UNDANGAN (tanpa header besar) -->
+  <div class="card">
+    <div class="corner tl"></div>
+    <div class="corner br"></div>
+    <div class="side-ornament left"></div>
+    <div class="side-ornament right"></div>
+    <div class="side-dot top-left"></div>
+    <div class="side-dot bottom-right"></div>
+
+    <div class="card-body">
+      <!-- BERANDA -->
+      <section class="page-section active" data-section="beranda">
+        <div class="opening">
+          <div class="bismillah">Bismillahirrahmanirrahim</div>
+          <div class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+          <p class="opening-text">
+            Dengan penuh rasa syukur ke hadirat Allah Subhanahu Wa Ta'ala, kami bermaksud menyelenggarakan
+            resepsi pernikahan putra-putri kami. Merupakan kehormatan dan kebahagiaan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+          </p>
+        </div>
+
+        <div class="quote-box">
+          “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri,
+          supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”
+          <div class="quote-ref">QS. Ar-Rum: 21</div>
+        </div>
+      </section>
+
+      <!-- ACARA -->
+      <section class="page-section" data-section="acara">
+        <div class="section-title">Waktu &amp; Tempat Resepsi</div>
+        <p class="section-text">
+          Resepsi pernikahan insya Allah akan diselenggarakan pada:
+        </p>
+        <div class="divider"></div>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-label">Hari / Tanggal</div>
+            <div class="info-value">Kamis, 04 Desember 2025</div>
+          </div>
+          <div class="info-box">
+            <div class="info-label">Waktu</div>
+            <div class="info-value">Pukul 10.00 – 21.00 WIB</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOKASI -->
+      <section class="page-section" data-section="lokasi">
+        <div class="section-title">Lokasi Acara</div>
+        <p class="section-text">
+          Untuk memudahkan perjalanan, Bapak/Ibu/Saudara/i dapat menggunakan panduan lokasi
+          melalui Google Maps berikut:
+        </p>
+        <div class="divider"></div>
+        <div class="maps-wrapper">
+          <!-- GANTI href dengan link Google Maps asli -->
+          <a href="https://maps.app.goo.gl/PidKKXhMKrQurstJ8"
+             class="btn-link"
+             target="_blank"
+             rel="noopener">
+            Buka Lokasi di Google Maps
+          </a>
+        </div>
+        <p class="section-text" style="margin-top: 18px;">
+          Alamat:
+          <br />
+          Desa Badean, Kec. Blimbingsari<br />
+          Kab. Banyuwangi
+        </p>
+      </section>
+
+      <!-- KADO -->
+      <section class="page-section" data-section="kado">
+        <div class="section-title">Kado Pernikahan (Transfer)</div>
+        <p class="section-text">
+          Kehadiran dan doa restu Bapak/Ibu/Saudara/i sudah sangat berarti bagi kami.
+          Namun apabila berkenan memberikan tanda kasih secara non-tunai, dapat melalui:
+        </p>
+        <div class="divider"></div>
+        <div class="bank-list">
+            <div class="bank-item" data-rek="0774522539">
+                <div class="bank-name">BANK BNI</div>
+                <div class="bank-number">No. Rekening: 0774522539</div>
+                <div class="bank-owner">a.n. Arjun Najah</div>
+            </div>  
+        </div>
+        <div class="closing">
+          <p style="margin-top: 14px;">
+            Semoga apa yang diberikan menjadi amal jariyah dan mendapat balasan kebaikan
+            dari Allah Subhanahu Wa Ta'ala.
+          </p>
+        </div>
+      </section>
+      <!-- RSVP -->
+      <section class="page-section" data-section="rsvp">
+        <div class="section-title">Konfirmasi Kehadiran (RSVP)</div>
+        <p class="section-text">
+          Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengkonfirmasi kehadiran
+          agar kami dapat mempersiapkan segala sesuatunya dengan lebih baik.
+        </p>
+        <div class="divider"></div>
+
+        <div class="rsvp-form">
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvp-name">Nama</label>
+            <input type="text" id="rsvp-name" class="rsvp-input" placeholder="Nama tamu" />
+          </div>
+
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvp-status">Status Kehadiran</label>
+            <select id="rsvp-status" class="rsvp-select">
+              <option value="Hadir">Insya Allah Hadir</option>
+              <option value="Belum Pasti">Belum Pasti</option>
+              <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+            </select>
+          </div>
+
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvp-guests">Jumlah yang hadir</label>
+            <input type="number" id="rsvp-guests" class="rsvp-input" min="1" max="10" value="1" />
+          </div>
+
+          <div class="rsvp-field">
+            <label class="rsvp-label" for="rsvp-message">Pesan tambahan (opsional)</label>
+            <textarea id="rsvp-message" class="rsvp-textarea" placeholder="Misal: Datang setelah dzuhur, insya Allah."></textarea>
+          </div>
+
+          <button class="rsvp-button" id="rsvp-send">Kirim RSVP via WhatsApp</button>
+          <div class="rsvp-note">
+            *Klik tombol di atas akan membuka WhatsApp dengan pesan yang sudah terisi otomatis.
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="copy-toast" id="copy-toast">Nomor rekening tersalin!</div>
+
+    <div class="footer">
+      Hormat kami,
+      <strong>Keluarga Besar <br />Arjun Najah &amp; Naila Yufani I</strong>
+    </div>
+  </div>
+
+  <!-- STICKY BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-target="beranda">
+      <span class="icon">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-item" data-target="acara">
+      <span class="icon">📅</span>
+      <span>Acara</span>
+    </button>
+    <button class="nav-item" data-target="lokasi">
+      <span class="icon">📍</span>
+      <span>Lokasi</span>
+    </button>
+    <button class="nav-item" data-target="kado">
+      <span class="icon">🎁</span>
+      <span>Kado</span>
+    </button>
+    <button class="nav-item" data-target="rsvp">
+        <span class="icon">✉️</span>
+        <span>RSVP</span>
+    </button>
+  </div>
+
+  <script>
+    // ================== COUNTDOWN ==================
+    const eventDate = new Date("2025-12-04T10:00:00"); // jam 10.00 WIB
+  
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+  
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+  
+      if (diff <= 0) {
+        daysEl.textContent = "0";
+        hoursEl.textContent = "0";
+        minutesEl.textContent = "0";
+        secondsEl.textContent = "0";
+        return;
+      }
+  
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+  
+      daysEl.textContent = days;
+      hoursEl.textContent = hours;
+      minutesEl.textContent = minutes;
+      secondsEl.textContent = seconds;
+    }
+  
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  
+    // ================== NAMA TAMU dari URL ==================
+    const guestNameCover = document.getElementById("guest-name-cover");
+    const rsvpNameInput = document.getElementById("rsvp-name"); // <-- DITAMBAH
+  
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get("to");
+  
+      if (guest && guest.trim() !== "") {
+        const cleaned = guest.trim();
+        if (guestNameCover) guestNameCover.textContent = cleaned;
+        if (rsvpNameInput) rsvpNameInput.value = cleaned; // autofill ke form RSVP
+      }
+    })();
+  
+    // ================== COVER + MUSIK ==================
+    const cover = document.getElementById("cover");
+    const openBtn = document.getElementById("open-btn");
+    const audio = document.getElementById("bg-music");
+  
+    openBtn.addEventListener("click", function () {
+      cover.classList.add("hidden");
+  
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+    });
+  
+    // ================== NAVIGASI SECTION ==================
+    const navItems = document.querySelectorAll(".nav-item");
+    const sections = document.querySelectorAll(".page-section");
+  
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+  
+        navItems.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+  
+        sections.forEach((sec) => {
+          if (sec.getAttribute("data-section") === target) {
+            sec.classList.add("active");
+          } else {
+            sec.classList.remove("active");
+          }
+        });
+      });
+    });
+  
+    // ================== COPY NOMOR REKENING ==================
+    const toast = document.getElementById("copy-toast");
+    const bankItems = document.querySelectorAll(".bank-item");
+  
+    bankItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const rek = item.getAttribute("data-rek");
+        if (!rek) return;
+  
+        navigator.clipboard.writeText(rek).then(() => {
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 1500);
+  
+          item.style.transform = "scale(0.97)";
+          setTimeout(() => item.style.transform = "scale(1)", 140);
+        }).catch(() => {});
+      });
+    });
+  
+    // ================== RSVP via WhatsApp ==================
+    const rsvpStatusSelect = document.getElementById("rsvp-status");
+    const rsvpGuestsInput = document.getElementById("rsvp-guests");
+    const rsvpMessageInput = document.getElementById("rsvp-message");
+    const rsvpSendBtn = document.getElementById("rsvp-send");
+  
+    // GANTI dengan nomor WhatsApp panitia (format internasional tanpa +, contoh: 6281234567890)
+    const WA_NUMBER = "6282336659202";
+  
+    rsvpSendBtn.addEventListener("click", function () {
+      const name = (rsvpNameInput.value || "").trim() || "Tamu Undangan";
+      const status = rsvpStatusSelect.value;
+      const guests = rsvpGuestsInput.value || "1";
+      const msg = (rsvpMessageInput.value || "").trim();
+  
+      let text =
+        "Assalamu'alaikum.\n\n" +
+        "Saya *" + name + "*\n" +
+        "Status kehadiran: *" + status + "*\n" +
+        "Jumlah yang hadir: *" + guests + "* orang";
+  
+      if (msg) {
+        text += "\n\nPesan:\n" + msg;
+      }
+  
+      const encoded = encodeURIComponent(text);
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+      window.open(waUrl, "_blank");
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Link Undangan Resepsi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fbe9f0 0, #f7f1ea 40%, #f3ede7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .wrapper {
+      max-width: 480px;
+      width: 100%;
+      background: #fffdf9;
+      border-radius: 20px;
+      padding: 24px 22px 26px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.06);
+      border: 1px solid rgba(222, 200, 175, 0.8);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      text-align: center;
+      color: #4a3b30;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      text-align: center;
+      color: #8a7461;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #4a4f6c;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cdd2f0;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #d1aa8b;
+      box-shadow: 0 0 0 2px rgba(209, 170, 139, 0.25);
+    }
+
+    .btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d1aa8b, #f4c8a7);
+      color: white;
+    }
+
+    .btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 12px 12px 10px;
+      background: #fbf5ee;
+      border-radius: 12px;
+      border: 1px solid #f0dcc8;
+      display: none;
+    }
+
+    .result-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b38b5d;
+      margin-bottom: 4px;
+    }
+
+    .result-link {
+      font-size: 13px;
+      word-break: break-all;
+      color: #4a3b30;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      display: inline-block;
+      border: none;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: #b37b6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #9a6455;
+    }
+
+    .small {
+      font-size: 11px;
+      margin-top: 10px;
+      color: #8a7461;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Generator Link Undangan Resepsi</h1>
+    <p class="subtitle">
+      Masukkan nama tamu undangan, lalu sistem akan membuatkan link undangan resepsi pernikahan khusus
+      yang bisa langsung dibagikan.
+    </p>
+
+    <div>
+      <label for="guest">Nama Tamu Undangan</label>
+      <input type="text" id="guest" placeholder="Misal: Bapak Ahmad &amp; Keluarga" />
+      <button class="btn" id="generate-btn">Buat Link</button>
+    </div>
+
+    <div class="result" id="result-box">
+      <div class="result-label">Link Undangan:</div>
+      <div class="result-link" id="result-link"></div>
+      <button class="copy-btn" id="copy-btn">Salin Link</button>
+      <div class="small">
+        Kirim link ini ke tamu undangan melalui WhatsApp, SMS, atau media sosial.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const guestInput = document.getElementById("guest");
+    const generateBtn = document.getElementById("generate-btn");
+    const resultBox = document.getElementById("result-box");
+    const resultLinkEl = document.getElementById("result-link");
+    const copyBtn = document.getElementById("copy-btn");
+
+    generateBtn.addEventListener("click", function () {
+      const guestName = guestInput.value.trim();
+      if (!guestName) {
+        alert("Silakan isi nama tamu undangan terlebih dahulu.");
+        guestInput.focus();
+        return;
+      }
+
+      // Base URL undangan (index.html).
+      // Jika file kamu di folder, misal /undangan/, ganti:
+      // const baseUrl = window.location.origin + "/undangan/index.html";
+      const baseUrl = window.location.origin + "/index.html";
+
+      const url = baseUrl + "?to=" + encodeURIComponent(guestName);
+
+      resultLinkEl.textContent = url;
+      resultBox.style.display = "block";
+    });
+
+    copyBtn.addEventListener("click", function () {
+      const text = resultLinkEl.textContent;
+      if (!text) return;
+
+      navigator.clipboard.writeText(text)
+        .then(function () {
+          copyBtn.textContent = "Tersalin!";
+          setTimeout(() => (copyBtn.textContent = "Salin Link"), 1500);
+        })
+        .catch(function () {
+          alert("Gagal menyalin. Silakan salin manual.");
+        });
+    });
+  </script>
+</body>
+</html>
